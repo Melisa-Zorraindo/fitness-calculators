@@ -1,5 +1,8 @@
 <script lang="ts">
+	import { get } from '#lib/i18n.js';
 	import NavigationButton from './NavigationButton.svelte';
+
+	const i18n = get();
 </script>
 
 <header class="mx-2 mt-2 mb-2.5 rounded-sm bg-gray-100 p-3">
@@ -14,8 +17,8 @@
 
 		<!-- grid-cols-3 cuando /health este activa -->
 		<nav aria-label="Main" class="grid grid-cols-2 gap-2 sm:w-80">
-			<NavigationButton href="/" text="Lift" />
-			<NavigationButton href="/nutrition" text="Eat" />
+			<NavigationButton href="/" text={i18n.t('common.nav.lift')} />
+			<NavigationButton href="/nutrition" text={i18n.t('common.nav.eat')} />
 			<!-- <NavigationButton href="/health" text="Body" /> -->
 		</nav>
 	</div>
