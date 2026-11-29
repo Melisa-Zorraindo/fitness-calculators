@@ -41,6 +41,7 @@
 	},
 	"dependencies": {
 		"@iconify-json/fa7-solid": "^1.2.5",
-		"fit-tools": "^2.0.1"
+		"fit-tools": "^2.0.1",
+		"sveltekit-i18n": "^3.4.1"
 	}
 }
