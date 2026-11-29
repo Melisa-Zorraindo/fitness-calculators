@@ -1,0 +1,18 @@
+{
+  "nav.lift": "Lift",
+  "nav.eat": "Eat",
+  "heading.load": "load the bar",
+  "legend.lastSet": "last set",
+  "label.weight": "Weight (kg)",
+  "label.reps": "Reps",
+  "label.rpe": "rpe",
+  "span.difficulty": "easy",
+  "legend.nextSet": "next set",
+  "label.targetReps": "Target reps",
+  "label.targetRpe": "Target RPE",
+  "caption": "Reps ladder: load by RPE and RIR",
+  "th.reps": "reps",
+  "th.rpe": "rpe",
+  "th.rir": "rir",
+  "th.load": "load kg"
+}

@@ -1,0 +1,18 @@
+{
+  "nav.lift": "Pesas",
+  "nav.eat": "Nutrición",
+  "heading.load": "Carga en la barra",
+  "legend.lastSet": "Última serie",
+  "label.weight": "Peso (kg)",
+  "label.reps": "Reps",
+  "label.rpe": "RPE",
+  "span.difficulty": "fácil",
+  "legend.nextSet": "Próxima serie",
+  "label.targetReps": "Objetivo de repeticiones",
+  "label.targetRpe": "Objetivo de RPE",
+  "caption": "Escalera de repeticiones: carga según RPE y RIR",
+  "th.reps": "Reps",
+  "th.rpe": "RPE",
+  "th.rir": "RIR",
+  "th.load": "Carga (kg)"
+}
