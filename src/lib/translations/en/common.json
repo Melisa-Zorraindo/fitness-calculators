@@ -11,8 +11,8 @@
   "label.targetReps": "Target reps",
   "label.targetRpe": "Target RPE",
   "caption": "Reps ladder: load by RPE and RIR",
-  "th.reps": "reps",
+  "th.reps": "Reps",
   "th.rpe": "rpe",
   "th.rir": "rir",
-  "th.load": "load kg"
+  "th.load": "Load kg"
 }

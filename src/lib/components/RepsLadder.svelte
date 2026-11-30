@@ -1,7 +1,9 @@
 <script lang="ts">
+	import { get } from '#lib/i18n.js';
 	type Row = { reps: number; pct: number; rpe: number; rir: number; load: number };
 
 	let { rows, targetReps }: { rows: Row[]; targetReps?: number } = $props();
+	const i18n = get();
 </script>
 
 <div class="mx-2 mb-2.5 rounded-sm bg-gray-100 p-3">
@@ -14,7 +16,7 @@
 		>
 			<table class="w-full border-collapse text-sm tabular-nums">
 				<caption class="pb-2 text-start text-sm text-mist-800">
-					Reps ladder: load by RPE and RIR
+					{i18n.t('common.caption')}
 				</caption>
 
 				<thead>
@@ -22,7 +24,7 @@
 						<th
 							scope="col"
 							class="border-b border-gray-500 px-2 py-1.5 text-start text-xs font-normal tracking-wider text-mist-800 uppercase"
-							>Reps</th
+							>{i18n.t('th.reps')}</th
 						>
 						<th
 							scope="col"
@@ -32,17 +34,17 @@
 						<th
 							scope="col"
 							class="border-b border-gray-500 px-2 py-1.5 text-end text-xs font-normal tracking-wider text-mist-800 uppercase"
-							>RPE</th
+							>{i18n.t('th.rpe'.toLocaleUpperCase())}</th
 						>
 						<th
 							scope="col"
 							class="border-b border-gray-500 px-2 py-1.5 text-end text-xs font-normal tracking-wider text-mist-800 uppercase"
-							>RIR</th
+							>{i18n.t('th.reps'.toLocaleUpperCase())}</th
 						>
 						<th
 							scope="col"
 							class="border-b border-gray-500 px-2 py-1.5 text-end text-xs font-normal tracking-wider text-mist-800 uppercase"
-							>Load kg</th
+							>{i18n.t('th.load')}</th
 						>
 					</tr>
 				</thead>
