@@ -5,7 +5,7 @@ export const config = {
   loaders: [
     {
       locale: ['en', 'es'],
-      namespace: 'common',
+      namespace: ['common', 'nutrition', 'lift'],
       loader: async (
         { locale, namespace }: { locale: string, namespace: string }
       ) => (await import(`./translations/${locale}/${namespace}.json`)).default,

@@ -4,6 +4,9 @@
 	import Range from '#lib/components/inputs/Range.svelte';
 	import RepsLadder from '#lib/components/RepsLadder.svelte';
 	import { calculateOneRepMaxTuchscherer, calculateWeightToLift } from 'fit-tools';
+	import { get } from '#lib/i18n.js';
+
+	const i18n = get();
 
 	let rpe = $state(globalThis.Number(localStorage.getItem('rpe')) || 8);
 	let targetRpe = $state(globalThis.Number(localStorage.getItem('targetRpe')) || 9.5);
@@ -38,21 +41,23 @@
 </script>
 
 <div class="mx-2 mb-2.5 grid grid-cols-2 gap-2 rounded-sm bg-gray-100 p-3">
-	<Card text="LOAD THE BAR" value={`${weightToLift}`} unit="kg" variant="primary" />
+	<Card text={i18n.t('lift.heading_load')} value={`${weightToLift}`} unit="kg" variant="primary" />
 	<Card text="1RM" value={`${oneRepMax}`} unit="kg" />
 	<Card text="% 1RM" value={`${Math.round(pctOfOneRepMax)}`} unit="%" />
 </div>
 
 <form class="mx-2 mb-2.5 space-y-6 rounded-sm bg-gray-100 p-3">
 	<fieldset>
-		<legend class="mb-3 text-sm tracking-wider text-mist-800 uppercase"> Last set </legend>
+		<legend class="mb-3 text-sm tracking-wider text-mist-800 uppercase"
+			>{i18n.t('lift.legend_last_set')}</legend
+		>
 
 		<div class="space-y-4">
 			<div class="grid grid-cols-2 gap-3">
 				<div class="flex flex-col gap-1.5">
 					<Number
 						id="weight"
-						text="Weight (kg)"
+						text={i18n.t('common.weight')}
 						name="weight"
 						min={1}
 						max={500}
@@ -65,7 +70,7 @@
 				<div class="flex flex-col gap-1.5">
 					<Number
 						id="reps"
-						text="Reps"
+						text={i18n.t('common.reps')}
 						name="reps"
 						min={1}
 						max={12}
@@ -79,26 +84,28 @@
 
 			<Range
 				id="rpe"
-				text="RPE"
+				text={i18n.t('common.rpe').toLocaleUpperCase()}
 				name="rpe"
 				min={6.5}
 				max={10}
 				step={0.5}
 				bind:value={rpe}
-				minLabel="6.5 · easy"
-				maxLabel="10 · max"
+				minLabel={i18n.t('lift.min_label', { value: 6.5 })}
+				maxLabel={i18n.t('lift.max_label', { value: 10 })}
 			/>
 		</div>
 	</fieldset>
 
 	<fieldset>
-		<legend class="mb-3 text-sm tracking-wider text-mist-800 uppercase"> Next set </legend>
+		<legend class="mb-3 text-sm tracking-wider text-mist-800 uppercase">
+			{i18n.t('lift.legend_next_set')}
+		</legend>
 
 		<div class="space-y-4">
 			<div class="flex flex-col gap-1.5">
 				<Number
 					id="target-reps"
-					text="Target reps"
+					text={i18n.t('lift.text_target_reps')}
 					name="target-reps"
 					min={1}
 					max={12}
@@ -111,7 +118,7 @@
 
 			<Range
 				id="target-rpe"
-				text="Target RPE"
+				text={i18n.t('lift.text_target_rpe')}
 				name="target-rpe"
 				min={6.5}
 				max={10}

@@ -5,6 +5,9 @@
 	import Select from '#lib/components/inputs/Select.svelte';
 	import { calculateBmrMifflinStJeor, calculateMacros, calculateTdee } from 'fit-tools';
 	import type { ActivityLevel, Gender, Goal } from 'fit-tools';
+	import { get } from '#lib/i18n.js';
+
+	const i18n = get();
 
 	type Diet = 'weightlifting' | 'balanced' | 'keto';
 
@@ -56,25 +59,35 @@
 
 <section class="mx-2 mb-2.5 rounded-sm bg-gray-100 p-3">
 	<div class="grid grid-cols-3 gap-2">
-		<Card text="DAILY CALORIES" value={`${tdee}`} unit="kcal" variant="primary" />
-		<Card text="CARBS" value={`${carbs}`} unit="g" />
-		<Card text="FAT" value={`${fat}`} unit="g" />
-		<Card text="PROTEIN" value={`${protein}`} unit="g" />
+		<Card
+			text={i18n.t('nutrition.heading_daily_calories')}
+			value={`${tdee}`}
+			unit={i18n.t('common.kcal')}
+			variant="primary"
+		/>
+		<Card text={i18n.t('nutrition.heading_carbs')} value={`${carbs}`} unit="g" />
+		<Card text={i18n.t('nutrition.heading_fat')} value={`${fat}`} unit="g" />
+		<Card text={i18n.t('nutrition.heading_protein')} value={`${protein}`} unit="g" />
 	</div>
 </section>
 
 <section class="mx-2 mb-2.5 rounded-sm bg-gray-100 p-3" aria-labelledby="energy-title">
 	<h2 id="energy-title" class="mb-3 text-sm tracking-wider text-mist-800 uppercase">
-		Where your calories go
+		{i18n.t('nutrition.heading_distribution')}
 	</h2>
 
 	<div class="rounded-sm border border-gray-300 bg-white p-3 tabular-nums">
 		<!-- BMR -->
 		<div class="pb-2.5">
 			<div class="flex items-baseline justify-between gap-2">
-				<span class="text-sm tracking-wider text-mist-800 uppercase">BMR</span>
+				<span class="text-sm tracking-wider text-mist-800 uppercase"
+					>{i18n.t('nutrition.span_bmr')}</span
+				>
 				<span class="text-xl font-bold tracking-tighter text-mist-950">
-					{fmt(bmr)} <span class="text-sm font-normal tracking-normal text-gray-600">kcal</span>
+					{fmt(bmr)}
+					<span class="text-sm font-normal tracking-normal text-gray-600"
+						>{i18n.t('common.kcal')}</span
+					>
 				</span>
 			</div>
 			<div
@@ -83,16 +96,20 @@
 			>
 				<div class="h-full border-e border-gray-500 bg-teal-200" style="width: {bmrPct}%"></div>
 			</div>
-			<p class="mt-1.5 text-sm text-gray-600">{bmrPct}% &middot; at rest</p>
+			<p class="mt-1.5 text-sm text-gray-600">{bmrPct}% &middot; {i18n.t('nutrition.p_at_rest')}</p>
 		</div>
 
 		<!-- Activity -->
 		<div class="border-t border-gray-200 pt-2.5">
 			<div class="flex items-baseline justify-between gap-2">
-				<span class="text-sm tracking-wider text-mist-800 uppercase">Activity</span>
+				<span class="text-sm tracking-wider text-mist-800 uppercase"
+					>{i18n.t('nutrition.span_activity')}</span
+				>
 				<span class="text-xl font-bold tracking-tighter text-mist-950">
 					{fmt(activity)}
-					<span class="text-sm font-normal tracking-normal text-gray-600">kcal</span>
+					<span class="text-sm font-normal tracking-normal text-gray-600"
+						>{i18n.t('common.kcal')}</span
+					>
 				</span>
 			</div>
 			<div
@@ -101,21 +118,25 @@
 			>
 				<div class="h-full border-e border-gray-500 bg-purple-100" style="width: {actPct}%"></div>
 			</div>
-			<p class="mt-1.5 text-sm text-gray-600">{actPct}% · movement and training</p>
+			<p class="mt-1.5 text-sm text-gray-600">
+				{actPct}% · {i18n.t('nutrition.p_movement_and_training')}
+			</p>
 		</div>
 	</div>
 </section>
 
 <form class="mx-2 mb-2.5 space-y-6 rounded-sm bg-gray-100 p-3">
 	<fieldset>
-		<legend class="mb-3 text-sm tracking-wider text-mist-800 uppercase"> Your body </legend>
+		<legend class="mb-3 text-sm tracking-wider text-mist-800 uppercase">
+			{i18n.t('nutrition.legend_your_body')}
+		</legend>
 		<div class="space-y-4">
 			<Radio
-				text="Gender"
+				text={i18n.t('common.gender')}
 				name="gender"
 				options={[
-					{ value: 'female', label: 'Female' },
-					{ value: 'male', label: 'Male' }
+					{ value: 'female', label: i18n.t('common.female') },
+					{ value: 'male', label: i18n.t('common.male') }
 				]}
 				bind:value={gender}
 			/>
@@ -124,7 +145,7 @@
 				<div class="flex flex-col gap-1.5">
 					<Number
 						id="weight"
-						text="Weight (kg)"
+						text={i18n.t('common.weight')}
 						name="weight"
 						min={40}
 						max={400}
@@ -137,7 +158,7 @@
 				<div class="flex flex-col gap-1.5">
 					<Number
 						id="height"
-						text="Height (cm)"
+						text={i18n.t('common.height')}
 						name="height"
 						min={130}
 						max={230}
@@ -150,7 +171,7 @@
 				<div class="flex flex-col gap-1.5">
 					<Number
 						id="age"
-						text="Age"
+						text={i18n.t('common.age')}
 						name="age"
 						min={18}
 						max={99}
@@ -164,39 +185,39 @@
 
 			<Select
 				id="activity"
-				text="Activity level"
+				text={i18n.t('nutrition.text_activity_level')}
 				name="activity"
 				options={[
-					{ value: 'sedentary', label: 'Sedentary' },
-					{ value: 'light', label: 'Light' },
-					{ value: 'moderate', label: 'Moderate' },
-					{ value: 'heavy', label: 'Heavy' },
-					{ value: 'veryHeavy', label: 'Very heavy' }
+					{ value: 'sedentary', label: i18n.t('nutrition.label_sedentary') },
+					{ value: 'light', label: i18n.t('nutrition.label_light') },
+					{ value: 'moderate', label: i18n.t('nutrition.label_moderate') },
+					{ value: 'heavy', label: i18n.t('nutrition.label_heavy') },
+					{ value: 'veryHeavy', label: i18n.t('nutrition.label_very_heavy') }
 				]}
 				bind:value={activityLevel}
 			/>
 
 			<Select
 				id="goal"
-				text="Goal"
+				text={i18n.t('nutrition.text_goal')}
 				name="goal"
 				options={[
-					{ value: 'moderateLose', label: 'Cut' },
-					{ value: 'mildLose', label: 'Mild cut' },
-					{ value: 'maintain', label: 'Maintain' },
-					{ value: 'mildGain', label: 'Mild bulk' },
-					{ value: 'moderateGain', label: 'Bulk' }
+					{ value: 'moderateLose', label: i18n.t('nutrition.label_cut') },
+					{ value: 'mildLose', label: i18n.t('nutrition.label_mild_cut') },
+					{ value: 'maintain', label: i18n.t('nutrition.label_maintain') },
+					{ value: 'mildGain', label: i18n.t('nutrition.label_mild_bulk') },
+					{ value: 'moderateGain', label: i18n.t('nutrition.label_bulk') }
 				]}
 				bind:value={goal}
 			/>
 
 			<Radio
-				text="Macro split"
+				text={i18n.t('nutrition.text_macro_split')}
 				name="macro"
 				options={[
-					{ value: 'weightlifting', label: 'Weightlifting' },
-					{ value: 'balanced', label: 'Balanced' },
-					{ value: 'keto', label: 'Keto' }
+					{ value: 'weightlifting', label: i18n.t('nutrition.label_weightlifting') },
+					{ value: 'balanced', label: i18n.t('nutrition.label_balanced') },
+					{ value: 'keto', label: i18n.t('nutrition.label_keto') }
 				]}
 				bind:value={diet}
 			/>

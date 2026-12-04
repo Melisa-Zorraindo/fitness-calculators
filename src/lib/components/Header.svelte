@@ -17,8 +17,8 @@
 
 		<!-- grid-cols-3 cuando /health este activa -->
 		<nav aria-label="Main" class="grid grid-cols-2 gap-2 sm:w-80">
-			<NavigationButton href="/" text={i18n.t('common.nav.lift')} />
-			<NavigationButton href="/nutrition" text={i18n.t('common.nav.eat')} />
+			<NavigationButton href="/" text={i18n.t('common.nav_lift')} />
+			<NavigationButton href="/nutrition" text={i18n.t('common.nav_eat')} />
 			<!-- <NavigationButton href="/health" text="Body" /> -->
 		</nav>
 	</div>

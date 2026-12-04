@@ -34,7 +34,7 @@
 </script>
 
 <div class="rounded-sm border {v.container} {className}">
-	<h2 class="tracking-wider text-mist-800 {v.title}">{text}</h2>
+	<h2 class="tracking-wider text-mist-800 uppercase {v.title}">{text}</h2>
 	<span class="tracking-tighter text-mist-950 {v.value}">{value}</span>
 	<span class="text-mist-950 {v.unit}">{unit}</span>
 </div>
