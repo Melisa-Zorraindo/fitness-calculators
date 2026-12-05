@@ -1,3 +1,4 @@
+import { browser } from '$app/env';
 import type { Config } from 'sveltekit-i18n';
 import { defineI18n } from 'sveltekit-i18n/kit';
 
@@ -19,5 +20,5 @@ export const config = {
 } satisfies Config;
 
 export const { handle, load, use, get } = defineI18n(config, {
-  preferredLocale: (event) => event.cookies?.get('lang'),
+  preferredLocale: () => (browser ? localStorage.getItem('lang') : undefined)
 });
