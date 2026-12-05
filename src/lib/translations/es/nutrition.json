@@ -1,5 +1,5 @@
 {
-  "heading_carbs": "carbohidratos",
+  "heading_carbs": "hidratos",
   "heading_daily_calories": "calorías diarias",
   "heading_fat": "grasas",
   "heading_distribution": "distribución calórica",
@@ -16,7 +16,7 @@
   "label_moderate": "Moderado",
   "label_sedentary": "Sedentario",
   "label_very_heavy": "Extremadamente intenso",
-  "label_weightlifting": "Entrenamiento con pesas",
+  "label_weightlifting": "Halterofilia",
   "legend_your_body": "tu cuerpo",
   "p_at_rest": "en reposo",
   "p_movement_and_training": "movimiento y entrenamiento",
