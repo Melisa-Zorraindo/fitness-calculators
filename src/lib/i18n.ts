@@ -2,6 +2,10 @@ import { defineI18n } from 'sveltekit-i18n/kit';
 
 export const config = {
   initLocale: 'en',
+  translations: {
+    en: { 'lang.en': 'English', 'lang.es': 'Español' },
+    es: { 'lang.en': 'Inglés', 'lang.es': 'Español' },
+  },
   loaders: [
     {
       locale: ['en', 'es'],
