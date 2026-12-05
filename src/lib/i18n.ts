@@ -1,3 +1,4 @@
+import type { Config } from 'sveltekit-i18n';
 import { defineI18n } from 'sveltekit-i18n/kit';
 
 export const config = {
@@ -15,7 +16,7 @@ export const config = {
       ) => (await import(`./translations/${locale}/${namespace}.json`)).default,
     },
   ],
-};
+} satisfies Config;
 
 export const { handle, load, use, get } = defineI18n(config, {
   preferredLocale: (event) => event.cookies?.get('lang'),
