@@ -5,6 +5,7 @@
 	import RepsLadder from '#lib/components/RepsLadder.svelte';
 	import { calculateOneRepMaxTuchscherer, calculateWeightToLift } from 'fit-tools';
 	import { get } from '#lib/i18n.js';
+	import { formatNumber } from '#lib/utils/formatNumber.js';
 
 	const i18n = get();
 
@@ -41,9 +42,14 @@
 </script>
 
 <div class="mx-2 mb-2.5 grid grid-cols-2 gap-2 rounded-sm bg-gray-100 p-3">
-	<Card text={i18n.t('lift.heading_load')} value={`${weightToLift}`} unit="kg" variant="primary" />
-	<Card text="1RM" value={`${oneRepMax}`} unit="kg" />
-	<Card text="% 1RM" value={`${Math.round(pctOfOneRepMax)}`} unit="%" />
+	<Card
+		text={i18n.t('lift.heading_load')}
+		value={formatNumber(weightToLift, i18n.locale)}
+		unit="kg"
+		variant="primary"
+	/>
+	<Card text="1RM" value={formatNumber(oneRepMax, i18n.locale)} unit="kg" />
+	<Card text="% 1RM" value={formatNumber(Math.round(pctOfOneRepMax), i18n.locale)} unit="%" />
 </div>
 
 <form class="mx-2 mb-2.5 space-y-6 rounded-sm bg-gray-100 p-3">
@@ -90,8 +96,8 @@
 				max={10}
 				step={0.5}
 				bind:value={rpe}
-				minLabel={i18n.t('lift.min_label', { value: 6.5 })}
-				maxLabel={i18n.t('lift.max_label', { value: 10 })}
+				minLabel={i18n.t('lift.min_label', { value: formatNumber(6.5, i18n.locale) })}
+				maxLabel={i18n.t('lift.max_label', { value: formatNumber(10, i18n.locale) })}
 			/>
 		</div>
 	</fieldset>

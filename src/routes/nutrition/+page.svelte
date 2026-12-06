@@ -6,6 +6,7 @@
 	import { calculateBmrMifflinStJeor, calculateMacros, calculateTdee } from 'fit-tools';
 	import type { ActivityLevel, Gender, Goal } from 'fit-tools';
 	import { get } from '#lib/i18n.js';
+	import { formatNumber } from '#lib/utils/formatNumber.js';
 
 	const i18n = get();
 
@@ -44,7 +45,6 @@
 	const activity = $derived(tdee - bmr);
 	const bmrPct = $derived(Math.floor((bmr / tdee) * 100));
 	const actPct = $derived(100 - bmrPct);
-	const fmt = (n: number) => n.toLocaleString('en-US');
 
 	$effect(() => {
 		localStorage.setItem('gender', gender);
@@ -61,13 +61,21 @@
 	<div class="grid grid-cols-3 gap-2">
 		<Card
 			text={i18n.t('nutrition.heading_daily_calories')}
-			value={`${tdee}`}
+			value={formatNumber(tdee, i18n.locale)}
 			unit={i18n.t('common.kcal')}
 			variant="primary"
 		/>
-		<Card text={i18n.t('nutrition.heading_carbs')} value={`${carbs}`} unit="g" />
-		<Card text={i18n.t('nutrition.heading_fat')} value={`${fat}`} unit="g" />
-		<Card text={i18n.t('nutrition.heading_protein')} value={`${protein}`} unit="g" />
+		<Card
+			text={i18n.t('nutrition.heading_carbs')}
+			value={formatNumber(carbs, i18n.locale)}
+			unit="g"
+		/>
+		<Card text={i18n.t('nutrition.heading_fat')} value={formatNumber(fat, i18n.locale)} unit="g" />
+		<Card
+			text={i18n.t('nutrition.heading_protein')}
+			value={formatNumber(protein, i18n.locale)}
+			unit="g"
+		/>
 	</div>
 </section>
 
@@ -84,7 +92,7 @@
 					>{i18n.t('nutrition.span_bmr')}</span
 				>
 				<span class="text-xl font-bold tracking-tighter text-mist-950">
-					{fmt(bmr)}
+					{formatNumber(bmr, i18n.locale)}
 					<span class="text-sm font-normal tracking-normal text-gray-600"
 						>{i18n.t('common.kcal')}</span
 					>
@@ -106,7 +114,7 @@
 					>{i18n.t('nutrition.span_activity')}</span
 				>
 				<span class="text-xl font-bold tracking-tighter text-mist-950">
-					{fmt(activity)}
+					{formatNumber(activity, i18n.locale)}
 					<span class="text-sm font-normal tracking-normal text-gray-600"
 						>{i18n.t('common.kcal')}</span
 					>

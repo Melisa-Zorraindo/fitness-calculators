@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { get } from '#lib/i18n.js';
+	import { formatNumber } from '#lib/utils/formatNumber.js';
 	type Row = { reps: number; pct: number; rpe: number; rir: number; load: number };
 
 	let { rows, targetReps }: { rows: Row[]; targetReps?: number } = $props();
@@ -58,10 +59,18 @@
 							class={on ? 'bg-teal-200 font-semibold' : 'even:bg-gray-50'}
 						>
 							<td class="px-2 py-2 text-start text-mist-950 {cell}">{row.reps}</td>
-							<td class="px-2 py-2 text-end text-gray-800 {cell}">{row.pct}</td>
-							<td class="px-2 py-2 text-end text-gray-800 {cell}">{row.rpe}</td>
-							<td class="px-2 py-2 text-end text-gray-800 {cell}">{row.rir}</td>
-							<td class="px-2 py-2 text-end font-bold text-mist-950 {cell}">{row.load}</td>
+							<td class="px-2 py-2 text-end text-gray-800 {cell}"
+								>{formatNumber(row.pct, i18n.locale)}</td
+							>
+							<td class="px-2 py-2 text-end text-gray-800 {cell}"
+								>{formatNumber(row.rpe, i18n.locale)}</td
+							>
+							<td class="px-2 py-2 text-end text-gray-800 {cell}"
+								>{formatNumber(row.rir, i18n.locale)}</td
+							>
+							<td class="px-2 py-2 text-end font-bold text-mist-950 {cell}"
+								>{formatNumber(row.load, i18n.locale)}</td
+							>
 						</tr>
 					{/each}
 				</tbody>

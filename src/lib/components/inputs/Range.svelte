@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { get } from '#lib/i18n.js';
+	import { formatNumber } from '#lib/utils/formatNumber.js';
 	let {
 		id,
 		text,
@@ -21,6 +23,8 @@
 		maxLabel?: string;
 	} = $props();
 
+	const i18n = get();
+
 	const pct = $derived(((value - min) / (max - min)) * 100);
 
 	// Full class names are kept as whole strings so Tailwind can detect them.
@@ -39,7 +43,9 @@
 <div class="flex flex-col gap-1">
 	<div class="flex items-baseline justify-between">
 		<label for={id} class="text-sm tracking-tighter text-mist-800">{text}</label>
-		<output for={id} class="text-lg font-semibold text-gray-900 tabular-nums">{value}</output>
+		<output for={id} class="text-lg font-semibold text-gray-900 tabular-nums"
+			>{formatNumber(value, i18n.locale)}</output
+		>
 	</div>
 
 	<input
