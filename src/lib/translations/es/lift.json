@@ -1,0 +1,13 @@
+{
+  "aria_label_reps_ladder": "Tabla de escalera de repeticiones, desplazamiento horizontal",
+  "caption": "Escalera de repeticiones: carga según RPE y RIR",
+  "heading_load": "carga en la barra",
+  "text_target_reps": "Objetivo de repeticiones",
+  "text_target_rpe": "Objetivo de RPE",
+  "legend_last_set": "última serie",
+  "legend_next_set": "próxima serie",
+  "max_label": "{{value}} · max",
+  "min_label": "{{value}} · fácil",
+  "th_load": "Carga (kg)",
+  "th_rir": "rir"
+}

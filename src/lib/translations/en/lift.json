@@ -1,0 +1,13 @@
+{
+  "aria_label_reps_ladder": "Reps ladder table, scrolls horizontally",
+  "caption": "Reps ladder: load by RPE and RIR",
+  "heading_load": "load the bar",
+  "text_target_reps": "Target reps",
+  "text_target_rpe": "Target RPE",
+  "legend_last_set": "last set",
+  "legend_next_set": "next set",
+  "max_label": "{{value}} · max",
+  "min_label": "{{value}} · easy",
+  "th_load": "Load kg",
+  "th_rir": "rir"
+}
