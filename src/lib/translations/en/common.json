@@ -10,5 +10,8 @@
   "nav_lift": "Lift",
   "reps": "Reps",
   "rpe": "rpe",
-  "weight": "Weight (kg)"
+  "weight": "Weight (kg)",
+  "footer_start": "Developed with",
+  "footer_centre": "love",
+  "footer_end": "and SvelteKit"
 }

@@ -10,5 +10,8 @@
   "nav_lift": "Pesas",
   "reps": "Reps",
   "rpe": "rpe",
-  "weight": "Peso (kg)"
+  "weight": "Peso (kg)",
+  "footer_start": "Desarrollado con",
+  "footer_centre": "amor",
+  "footer_end": "y SvelteKit"
 }
